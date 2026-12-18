@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — RollingVerse Launcher | ZeroCloud Labs</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <meta name="description" content="Complete interactive user guide for RollingVerse Launcher by ZeroCloud Labs. Learn about all 32 physics worlds, smart marbles, living Companion Orb, offline AI, custom jars, and privacy." />
+  <style>
+    :root {
+      --paper: #F4F1E9;
+      --surface: #F9F8F4;
+      --ink: #222624;
+      --muted: #5F6660;
+      --accent: #A94A32;
+      --rule: #DAD5C9;
+      --soft: #EFE9DC;
+      --on-accent: #F9F8F4;
+    }
+    [data-theme="dark"] {
+      --paper: #11151B;
+      --surface: #181E27;
+      --ink: #EEF1F5;
+      --muted: #9BA5B2;
+      --accent: #D98B4E;
+      --rule: #2A3240;
+      --soft: #212936;
+      --on-accent: #14181E;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.62;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      border: 1px solid var(--rule);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toggle-btn {
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: 30px 28px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      margin: 8px 0 8px;
+      font-size: 31px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 680px;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toc a {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: 24px 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+    .card p { margin: 0 0 12px; font-size: 14.8px; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mini {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .mini strong { display: block; font-size: 14px; margin-bottom: 3px; }
+    .mini span { font-size: 13px; color: var(--muted); display: block; line-height: 1.48; }
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--accent);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    .cmd-table th, .cmd-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cmd-table th { color: var(--accent); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 9px;
+      margin: 14px 0 16px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .cta-btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .cta-btn:hover { opacity: 0.92; text-decoration: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+    @media (max-width: 560px) {
+      .hero, .card { padding: 20px 16px; }
+      .hero h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">RollingVerse Launcher <span class="pill">ZeroCloud Labs</span></div>
+      <div class="top-actions">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <button class="toggle-btn" id="themeBtn" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="pill">User Guide &middot; 100% On-Device</span>
+      <h1>Your phone, alive inside 32 tactile worlds.</h1>
+      <p>RollingVerse replaces static icon grids with a living physics jar, expressive Companion Orb, smart everyday marbles, and offline Type &amp; Voice AI &mdash; with zero ads, zero cloud servers, and zero subscriptions.</p>
+      <nav class="toc">
+        <a href="#basics">Core Gestures</a>
+        <a href="#worlds">32 Living Worlds</a>
+        <a href="#marbles">Smart Marbles</a>
+        <a href="#ai">Offline Type &amp; Voice AI</a>
+        <a href="#style">Styling &amp; Custom Jars</a>
+        <a href="#privacy">Privacy &amp; Pricing</a>
+        <a href="#community">Community</a>
+      </nav>
+    </section>
+
+    <section class="card" id="basics">
+      <h2>1. Core Gestures &amp; Companion Orb</h2>
+      <p class="muted">Everything in RollingVerse is one tap, flick, or hold away.</p>
+      <div class="grid">
+        <div class="mini"><strong>Tap the Orb</strong><span>Opens the one-hand App Drawer with switchable Left, Middle, and Right thumb arcs plus instant search.</span></div>
+        <div class="mini"><strong>Flick the Orb up</strong><span>Makes the Companion Orb jump and bounces every marble in your jar with theme-matched sound effects.</span></div>
+        <div class="mini"><strong>Swipe Dock sideways</strong><span>Cycles smoothly between Home and your custom Jars. Long-press any of the 4 dock icons to swap it.</span></div>
+        <div class="mini"><strong>Hold any marble</strong><span>Style marble (2&times; resize, finishes, looks, colors, custom photo), Keep at bottom, Add to folder, Add on dock, or remove.</span></div>
+        <div class="mini"><strong>Hold an empty spot</strong><span>Opens the Main Menu: Edit jar, Worlds, Marbles, My Jars, Lock apps, Floating marble, Settings, Privacy policy &amp; About launcher.</span></div>
+        <div class="mini"><strong>Double-tap empty space</strong><span>Assign any of 14 quick actions in Settings &rarr; Double tap (Type AI, App Drawer, Flashlight, Notifications, Open an app, and more).</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="worlds">
+      <h2>2. 32 Living Physics Worlds <span class="badge">4 FREE &middot; 28 PRO</span></h2>
+      <p>Each world transforms the backdrop, marble shells, Companion Orb face, synthesized collision sound family, AND physical rules of your home screen:</p>
+      <div class="grid">
+        <div class="mini"><strong>Free Forever (4 Worlds)</strong><span>Glass jar, Night sky, Plush teddy, and Rolling tyres (true no-slip rubber roll on tarmac).</span></div>
+        <div class="mini"><strong>Signature Living Worlds</strong><span>Aquarium (swimming fish apps &amp; puffer orb), Ferris wheel (lit spinning cabins), Rainy window (wipeable misty glass drops), Sparkling pool, Snow globe, Lava lamp, Solar orbit, Floating balloons.</span></div>
+        <div class="mini"><strong>Mechanical &amp; Arcade</strong><span>Clockwork gears (interlocking counter-spin cogs), Pinball box (live flashing bumpers), Billiard table (elastic cue-ball clack), Vinyl 45-RPM (strobe turntable &amp; tonearm), Newton&rsquo;s cradle (taut steel wires).</span></div>
+        <div class="mini"><strong>Tactile Toys &amp; Craft</strong><span>Cozy kitty, Plush bunny, Plush panda, Squishy mochi, Gachapon, Warm ceramic, Frosted glass, Ice rink, Walnut &amp; brass, Zen sand, Soap bubbles, Candy gumballs, Magnetic steel, Material You.</span></div>
+      </div>
+      <p class="muted" style="margin-top:12px;">Prefer zero motion? Switch on <strong>Still mode</strong> anytime in Settings to arrange marbles in a calm honeycomb grid. Enable <strong>World sounds</strong> for procedural glass, wood, steel, water, plush, and rubber clacks.</p>
+    </section>
+
+    <section class="card" id="marbles">
+      <h2>3. Smart Everyday Marbles</h2>
+      <p class="muted">Add live tools right inside any jar &mdash; permissions are only requested the moment you tap one.</p>
+      <div class="grid">
+        <div class="mini"><strong>Notifications &amp; Music</strong><span>Live unread counter, grouped alerts, full message mini-reader, 1-tap OTP copy, inline quick reply &amp; spinning album-art Music marble (swipe to skip tracks).</span></div>
+        <div class="mini"><strong>Quick Controls</strong><span>Live in-jar sliders for Volume &amp; Brightness, 1-tap Flashlight, Auto-Rotate, Sound, DND, native Wi-Fi panel, plus 1-tap Bluetooth, Location, Hotspot, Extra Dim &amp; Eye Comfort.</span></div>
+        <div class="mini"><strong>Live Glance</strong><span>Clock, Weather (24h forecast), Battery, Year Progress, Usage Stats, Calendar next event, Earbuds Battery, Storage, Countdown &amp; World Clock.</span></div>
+        <div class="mini"><strong>Focus, People &amp; Tools</strong><span>Poppable Tasks (flick up to finish), Multi-Timers &amp; Stopwatch, Pomodoro, Habit Counters, Sticky Notes, Speed-Dial, Quick Link, full-brightness QR Pass, Photo Marble, Calculator, Compass, Coin &amp; Dice &amp; Box Breathing.</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="ai">
+      <h2>4. 100% Offline Type AI &amp; Voice AI</h2>
+      <p>Powered by on-device Needle 3 and Whistle models &mdash; works even in Airplane Mode, and audio never leaves your phone.</p>
+      <table class="cmd-table">
+        <thead>
+          <tr><th>Command Example</th><th>What RollingVerse Does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>amz mechanical keyboard</code></td><td>Searches directly inside Amazon (also works for <code>yt</code>, <code>maps</code>, <code>sp</code>, <code>google</code>)</td></tr>
+          <tr><td><code>volume 40</code> / <code>dim</code> / <code>flash on</code></td><td>Adjusts hardware volume, brightness, flashlight, DND, or ringer mode</td></tr>
+          <tr><td><code>timer 10 pasta</code> / <code>alarm 6:30</code></td><td>Drops a live draining Timer marble or sets an alarm</td></tr>
+          <tr><td><code>72 f to c</code> / <code>18% of 2500</code></td><td>Instant offline unit conversion, math, and bill splitting</td></tr>
+          <tr><td><code>theme aquarium</code> / <code>still</code></td><td>Switches live worlds or toggles Still mode directly</td></tr>
+          <tr><td>Hold <strong>Floating marble</strong> over any app</td><td>Opens Type &amp; Voice AI right over YouTube, Chrome, or Maps; tap to jump Home</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="style">
+      <h2>5. Custom Jars, Styling, App Lock &amp; Backup</h2>
+      <div class="grid">
+        <div class="mini"><strong>My Jars (Pro)</strong><span>Create isolated jars like Study, Work, or Minimal &mdash; each keeps its own apps, marbles, folders, and custom wallpaper. Hide or show jars anytime.</span></div>
+        <div class="mini"><strong>Style Marble (Pro)</strong><span>Resize any marble up to 2&times;, switch 7 full-body Finishes (Glass, Clay, Brass, Pixel, Paper, Sticker) or alternate Looks, tint with earthy colors, or put any custom photo inside a marble.</span></div>
+        <div class="mini"><strong>App Lock &amp; Hide Apps (Pro)</strong><span>Protect apps launched from RollingVerse with a 4-digit PIN, 3&times;3 Pattern, or Fingerprint/Face (note: guards launches inside RollingVerse, not Android Recents).</span></div>
+        <div class="mini"><strong>1-File Backup &amp; Restore (Pro)</strong><span>Export jars, marbles, styles, and settings to one JSON file via Android&rsquo;s file picker &mdash; never stores lock secrets or purchase data.</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="privacy">
+      <h2>6. Privacy &amp; Honest One-Time Pricing</h2>
+      <p><strong>5-Day Full-Access Free Trial:</strong> Every install starts with 5 full days of every world and Pro marble unlocked &mdash; no card required. After Day 5, keep 4 worlds and all core features free forever, or unlock <strong>RollingVerse Pro</strong> once for <strong>$4.99 USD</strong> (one-time payment, no subscription).</p>
+      <p><strong>ZeroCloud Labs Privacy Guarantee:</strong> Zero ads, zero tracking, zero accounts, zero cloud servers. All data stays strictly on your phone. <a href="privacy-policy.html">Read the full Privacy Policy &rarr;</a></p>
+    </section>
+
+    <section class="card" id="community">
+      <h2>7. Community &amp; Support &mdash; ZeroCloud Labs</h2>
+      <p class="muted">Follow ZeroCloud Labs for new worlds, beta releases, tips, and updates, or email us anytime &mdash; a real human reads every note.</p>
+      <p><a class="cta-btn" href="mailto:support.zerocloudlabs@gmail.com?subject=RollingVerse%20Launcher%20Feedback">&#9993;&nbsp; support.zerocloudlabs@gmail.com</a></p>
+      <div class="social-grid">
+        <a class="social-btn" href="https://www.youtube.com/@Zero_Cloud_Labs" target="_blank" rel="noopener">YouTube</a>
+        <a class="social-btn" href="https://www.instagram.com/zero_cloudlabs/" target="_blank" rel="noopener">Instagram</a>
+        <a class="social-btn" href="https://x.com/ZeroCloudLabs" target="_blank" rel="noopener">X (Twitter)</a>
+        <a class="social-btn" href="https://www.facebook.com/profile.php?id=61597558976034" target="_blank" rel="noopener">Facebook</a>
+        <a class="social-btn" href="https://www.threads.com/@zero_cloudlabs" target="_blank" rel="noopener">Threads</a>
+        <a class="social-btn" href="https://discord.gg/c79tAC5qr" target="_blank" rel="noopener">Discord</a>
+        <a class="social-btn" href="https://t.me/+q_7uFCh01_A0MDVl" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 ZeroCloud Labs &middot; RollingVerse Launcher &middot; <a href="privacy-policy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('themeBtn');
+      var root = document.documentElement;
+      btn.addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        root.setAttribute('data-theme', dark ? 'paper' : 'dark');
+        btn.textContent = dark ? 'Dark mode' : 'Paper mode';
+      });
+    })();
+  </script>
+</body>
+</html>
